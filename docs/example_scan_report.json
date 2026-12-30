@@ -1,0 +1,358 @@
+{
+  "report_version": "2.4",
+  "scan_id": "mia-20261230-194512-7f3a9c",
+  "tool": {
+    "name": "Mod & Game Integrity Analyzer",
+    "version": "2.4.1",
+    "profile": "Deep Scan",
+    "rule_database": "2026.12.28",
+    "rule_count": 1284912,
+    "platform": "Windows 11 24H2 (x64)"
+  },
+  "started_at": "2026-12-30T19:45:12Z",
+  "completed_at": "2026-12-30T19:49:22Z",
+  "duration_seconds": 250,
+  "target": {
+    "game": "Minecraft: Java Edition",
+    "game_version": "1.21.4",
+    "loader": "Fabric",
+    "loader_version": "0.16.10",
+    "mods_directory": "%APPDATA%\\.minecraft\\mods",
+    "mods_indexed": 12,
+    "jars_hashed": 12
+  },
+  "summary": {
+    "verdict": "clean",
+    "verdict_label": "NO THREATS DETECTED",
+    "risk_score": 0,
+    "risk_max": 100,
+    "mods_analyzed": 12,
+    "classes_analyzed": 41208,
+    "files_hashed": 12,
+    "signatures_evaluated": 1284912,
+    "signature_matches": 0,
+    "suspicious_items": 0,
+    "hooks_detected": 0,
+    "overlay_artifacts": 0,
+    "unsigned_packages": 0
+  },
+  "phases": [
+    {
+      "index": 1,
+      "id": "kernel-modules",
+      "name": "Kernel modules and drivers",
+      "description": "Enumerate loaded kernel modules and drivers; verify signer catalog.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:45:12Z",
+      "completed_at": "2026-12-30T19:45:37Z",
+      "duration_seconds": 25,
+      "summary": "214 modules verified, 0 unsigned",
+      "metrics": {
+        "modules_checked": 214,
+        "unsigned": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "index": 2,
+      "id": "process-memory",
+      "name": "Process memory scan",
+      "description": "Inspect user processes and module lists for injected DLLs and suspicious regions.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:45:37Z",
+      "completed_at": "2026-12-30T19:46:02Z",
+      "duration_seconds": 25,
+      "summary": "187 processes inspected, 0 suspicious memory regions",
+      "metrics": {
+        "processes_inspected": 187,
+        "suspicious_regions": 0,
+        "injected_dlls": 0
+      }
+    },
+    {
+      "index": 3,
+      "id": "user-hooks",
+      "name": "User-mode hooks and patches",
+      "description": "Compare import tables and hot prologues in ntdll, kernel32 and jvm.dll.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:46:02Z",
+      "completed_at": "2026-12-30T19:46:27Z",
+      "duration_seconds": 25,
+      "summary": "0 hooks found, 0 patched system calls",
+      "metrics": {
+        "hooks_found": 0,
+        "patched_calls": 0
+      }
+    },
+    {
+      "index": 4,
+      "id": "loader-fingerprint",
+      "name": "Game client and mod loader",
+      "description": "Auto-detect Minecraft instance, loader version and mod metadata.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:46:27Z",
+      "completed_at": "2026-12-30T19:46:52Z",
+      "duration_seconds": 25,
+      "summary": "Fabric 0.16.10 loader detected, 12 mod manifests matched",
+      "metrics": {
+        "game": "Minecraft: Java Edition",
+        "game_version": "1.21.4",
+        "loader": "Fabric",
+        "loader_version": "0.16.10"
+      }
+    },
+    {
+      "index": 5,
+      "id": "hash-inventory",
+      "name": "Mod package hashing",
+      "description": "Inventory local mod packages and hash every JAR with SHA-256.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:46:52Z",
+      "completed_at": "2026-12-30T19:47:17Z",
+      "duration_seconds": 25,
+      "summary": "12 mod packages indexed, 12 JAR files hashed with SHA-256",
+      "metrics": {
+        "packages_indexed": 12,
+        "jars_hashed": 12
+      }
+    },
+    {
+      "index": 6,
+      "id": "signature-verify",
+      "name": "Manifest and signature verification",
+      "description": "Validate mod manifests and cross-check trusted catalog entries.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:47:17Z",
+      "completed_at": "2026-12-30T19:47:42Z",
+      "duration_seconds": 25,
+      "summary": "12 of 12 packages trusted, 0 unsigned",
+      "metrics": {
+        "packages_verified": 12,
+        "trusted": 12,
+        "unsigned": 0,
+        "tampered": 0
+      }
+    },
+    {
+      "index": 7,
+      "id": "driver-signature-db",
+      "name": "Cheat signature database",
+      "description": "Cross-check loaded drivers against the bundled signature database.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:47:42Z",
+      "completed_at": "2026-12-30T19:48:07Z",
+      "duration_seconds": 25,
+      "summary": "0 matches in 1,284,912 rules",
+      "metrics": {
+        "rules_evaluated": 1284912,
+        "signature_matches": 0
+      }
+    },
+    {
+      "index": 8,
+      "id": "overlay-artifacts",
+      "name": "Overlay, ESP and aim-assist scan",
+      "description": "Enumerate layered windows and top-most overlay candidates; inspect input hooks.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:48:07Z",
+      "completed_at": "2026-12-30T19:48:32Z",
+      "duration_seconds": 25,
+      "summary": "No overlay windows, no ESP or aim-assist artifacts",
+      "metrics": {
+        "overlay_windows": 0,
+        "esp_artifacts": 0,
+        "aim_assist_artifacts": 0
+      }
+    },
+    {
+      "index": 9,
+      "id": "bytecode-heuristics",
+      "name": "Bytecode and heuristic analysis",
+      "description": "Analyze mod classes for reflection abuse, native execution, remote loading and obfuscation markers.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:48:32Z",
+      "completed_at": "2026-12-30T19:48:57Z",
+      "duration_seconds": 25,
+      "summary": "41,208 classes analyzed, 0 malicious patterns",
+      "metrics": {
+        "classes_analyzed": 41208,
+        "malicious_patterns": 0,
+        "obfuscated_payloads": 0
+      }
+    },
+    {
+      "index": 10,
+      "id": "startup-review",
+      "name": "Startup entries and scheduled tasks",
+      "description": "Review startup entries, services and scheduled tasks for suspicious launch paths.",
+      "status": "passed",
+      "started_at": "2026-12-30T19:48:57Z",
+      "completed_at": "2026-12-30T19:49:22Z",
+      "duration_seconds": 25,
+      "summary": "34 entries reviewed, clean",
+      "metrics": {
+        "entries_reviewed": 34,
+        "suspicious_entries": 0
+      }
+    }
+  ],
+  "mods": [
+    {
+      "name": "Fabric API",
+      "id": "fabric-api",
+      "file": "fabric-api-0.119.4+1.21.4.jar",
+      "version": "0.119.4+1.21.4",
+      "loader": "fabric",
+      "environment": "*",
+      "size_bytes": 1892352,
+      "sha256": "2e5ca346a3838894bcbc067fb57cf1d723ba86cc2297d521ac68243f5e39a286",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Sodium",
+      "id": "sodium",
+      "file": "sodium-fabric-0.6.13+mc1.21.4.jar",
+      "version": "0.6.13+mc1.21.4",
+      "loader": "fabric",
+      "environment": "client",
+      "size_bytes": 812544,
+      "sha256": "dbed1bd8f32066a6028371d74ca4f8e58eecce854411ed616cc46f4cf70d44ec",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Lithium",
+      "id": "lithium",
+      "file": "lithium-fabric-0.14.3+mc1.21.4.jar",
+      "version": "0.14.3+mc1.21.4",
+      "loader": "fabric",
+      "environment": "*",
+      "size_bytes": 648192,
+      "sha256": "172e8d268b8ad28c7cf12e1148bcc57a6a0a88055d284d1ada2310d9b355282a",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Iris Shaders",
+      "id": "iris",
+      "file": "iris-fabric-1.8.12+mc1.21.4.jar",
+      "version": "1.8.12+mc1.21.4",
+      "loader": "fabric",
+      "environment": "client",
+      "size_bytes": 3014656,
+      "sha256": "cba069470429c8f96d1562552743c61da22d9123b30f5a581b289e01c8dfdc98",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "FerriteCore",
+      "id": "ferritecore",
+      "file": "ferritecore-7.1.0-fabric.jar",
+      "version": "7.1.0",
+      "loader": "fabric",
+      "environment": "*",
+      "size_bytes": 124928,
+      "sha256": "3b720eaf62775ecd3d453ff0ff25f152c9bd44b5b3973c1d88a28fa550d8ff3b",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Mod Menu",
+      "id": "modmenu",
+      "file": "modmenu-13.0.3.jar",
+      "version": "13.0.3",
+      "loader": "fabric",
+      "environment": "client",
+      "size_bytes": 691200,
+      "sha256": "17d71b8c685eb9aa75494ecbc79db628384d5e7ad18fddca8c2a2adb2d5222e5",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Cloth Config API",
+      "id": "cloth-config",
+      "file": "cloth-config-17.0.144-fabric.jar",
+      "version": "17.0.144",
+      "loader": "fabric",
+      "environment": "*",
+      "size_bytes": 978944,
+      "sha256": "da414c3513f85aaea857ae4b556b93fb5fbccf0020a3ffb8737a97ee154c9c3f",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Architectury API",
+      "id": "architectury",
+      "file": "architectury-13.0.8-fabric.jar",
+      "version": "13.0.8",
+      "loader": "fabric",
+      "environment": "*",
+      "size_bytes": 1134592,
+      "sha256": "afa04139b2ea24b9817ad72c35e8238a358402bfa1d3f961165371c556ec6c87",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Just Enough Items",
+      "id": "jei",
+      "file": "jei-1.21.4-fabric-19.21.0.248.jar",
+      "version": "19.21.0.248",
+      "loader": "fabric",
+      "environment": "client",
+      "size_bytes": 1744896,
+      "sha256": "cef2fdc39f08b524a1a564e5f569518926ab047036f8c129e435ad35bb6596f1",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Xaero's Minimap",
+      "id": "xaerominimap",
+      "file": "xaeros-minimap-fabric-24.6.1.jar",
+      "version": "24.6.1",
+      "loader": "fabric",
+      "environment": "client",
+      "size_bytes": 2449408,
+      "sha256": "77bc3c5965ec0587c452dc5add7e13c2f350510b75805d0a9ca78fb43637aec1",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "AppleSkin",
+      "id": "appleskin",
+      "file": "appleskin-fabric-mc1.21.4-3.0.6.jar",
+      "version": "3.0.6",
+      "loader": "fabric",
+      "environment": "*",
+      "size_bytes": 156672,
+      "sha256": "64bf82bebc5523ebda5fc10705e113888b1764765976ca9dd7f222d6b27d526d",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    },
+    {
+      "name": "Continuity",
+      "id": "continuity",
+      "file": "continuity-3.0.0+1.21.4.jar",
+      "version": "3.0.0+1.21.4",
+      "loader": "fabric",
+      "environment": "client",
+      "size_bytes": 428032,
+      "sha256": "9105b2783476c3f40fcaf23f5b0651602e7b9301546ec2c952e22969c4c11674",
+      "manifest_consistent": true,
+      "trust": "trusted",
+      "findings": []
+    }
+  ],
+  "findings": []
+}

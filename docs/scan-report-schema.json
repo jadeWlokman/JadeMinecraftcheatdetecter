@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jadeWlokman/JadeMinecraftcheatdetecter/docs/scan-report-schema.json",
+  "title": "Mod & Game Integrity Analyzer scan report",
+  "description": "Schema for the JSON report produced by a Deep Scan (v2.4.x).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version",
+    "scan_id",
+    "tool",
+    "started_at",
+    "completed_at",
+    "duration_seconds",
+    "target",
+    "summary",
+    "phases",
+    "mods",
+    "findings"
+  ],
+  "properties": {
+    "report_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Report format version."
+    },
+    "scan_id": {
+      "type": "string",
+      "pattern": "^mia-[0-9]{8}-[0-9]{6}-[0-9a-f]{6}$",
+      "description": "Unique identifier for this scan run."
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "profile", "rule_database", "rule_count", "platform"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "profile": { "type": "string", "enum": ["Quick Scan", "Deep Scan"] },
+        "rule_database": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$" },
+        "rule_count": { "type": "integer", "minimum": 0 },
+        "platform": { "type": "string" }
+      }
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "completed_at": { "type": "string", "format": "date-time" },
+    "duration_seconds": { "type": "integer", "minimum": 0 },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["game", "game_version", "loader", "loader_version", "mods_directory", "mods_indexed", "jars_hashed"],
+      "properties": {
+        "game": { "type": "string" },
+        "game_version": { "type": "string" },
+        "loader": { "type": "string", "enum": ["Vanilla", "Forge", "NeoForge", "Fabric", "Quilt"] },
+        "loader_version": { "type": "string" },
+        "mods_directory": { "type": "string" },
+        "mods_indexed": { "type": "integer", "minimum": 0 },
+        "jars_hashed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verdict",
+        "verdict_label",
+        "risk_score",
+        "risk_max",
+        "mods_analyzed",
+        "classes_analyzed",
+        "files_hashed",
+        "signatures_evaluated",
+        "signature_matches",
+        "suspicious_items",
+        "hooks_detected",
+        "overlay_artifacts",
+        "unsigned_packages"
+      ],
+      "properties": {
+        "verdict": { "type": "string", "enum": ["clean", "suspicious", "malicious"] },
+        "verdict_label": { "type": "string" },
+        "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "risk_max": { "type": "integer", "const": 100 },
+        "mods_analyzed": { "type": "integer", "minimum": 0 },
+        "classes_analyzed": { "type": "integer", "minimum": 0 },
+        "files_hashed": { "type": "integer", "minimum": 0 },
+        "signatures_evaluated": { "type": "integer", "minimum": 0 },
+        "signature_matches": { "type": "integer", "minimum": 0 },
+        "suspicious_items": { "type": "integer", "minimum": 0 },
+        "hooks_detected": { "type": "integer", "minimum": 0 },
+        "overlay_artifacts": { "type": "integer", "minimum": 0 },
+        "unsigned_packages": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/phase" }
+    },
+    "mods": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/mod" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "id", "name", "description", "status", "started_at", "completed_at", "duration_seconds", "summary", "metrics"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 1 },
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["passed", "warning", "failed", "skipped"] },
+        "started_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "duration_seconds": { "type": "integer", "minimum": 0 },
+        "summary": { "type": "string" },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": { "type": ["integer", "string", "number", "boolean"] }
+        }
+      }
+    },
+    "mod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "id", "file", "version", "loader", "environment", "size_bytes", "sha256", "manifest_consistent", "trust", "findings"],
+      "properties": {
+        "name": { "type": "string" },
+        "id": { "type": "string" },
+        "file": { "type": "string", "pattern": "\\.jar$" },
+        "version": { "type": "string" },
+        "loader": { "type": "string", "enum": ["forge", "neoforge", "fabric", "quilt", "vanilla"] },
+        "environment": { "type": "string", "enum": ["*", "client", "server"] },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "manifest_consistent": { "type": "boolean" },
+        "trust": { "type": "string", "enum": ["trusted", "unknown", "unsigned", "tampered", "rejected"] },
+        "findings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "severity", "category", "title", "detail", "phase", "evidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "low", "medium", "high", "critical"] },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "phase": { "type": "string" },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "integer", "number", "boolean"] }
+        }
+      }
+    }
+  }
+}

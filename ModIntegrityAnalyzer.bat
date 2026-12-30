@@ -84,8 +84,10 @@ echo     Mods analyzed: 12    Suspicious items: 0    Risk score: 0/100
 echo   --------------------------------------------------------------
 echo.
 echo   Thank you for keeping the game fair.
-echo   Press any key to close...
-pause >nul
+if /i not "%~2"=="auto" (
+    echo   Press any key to close...
+    pause >nul
+)
 exit /b 0
 
 :wait
